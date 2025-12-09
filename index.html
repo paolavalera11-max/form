@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Iniciar sesión</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --text:#202124;
+      --muted:#5f6368;
+      --primary:#1a73e8;
+      --primary-hover:#1765cc;
+      --border:#dadce0;
+      --bg:#f6f8fc;
+      --surface:#fff;
+    }
+
+    *{box-sizing:border-box}
+    body {
+      margin:0;
+      font-family:Roboto, sans-serif;
+      background:var(--bg);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      height:100vh;
+      color:var(--text);
+    }
+
+    .container {
+      max-width:360px;
+      width:100%;
+      background:var(--surface);
+      border:1px solid var(--border);
+      border-radius:8px;
+      box-shadow:0 1px 3px rgba(0,0,0,.08);
+      padding:40px 32px;
+    }
+
+    .brand {
+      display:flex;
+      align-items:center;
+      gap:10px;
+      margin-bottom:16px;
+    }
+    .brand .logo {
+      width:28px; height:28px;
+      border-radius:4px;
+      background: conic-gradient(from 0deg, #4285f4 0 25%, #ea4335 25% 50%, #fbbc05 50% 75%, #34a853 75% 100%);
+    }
+    .brand .name {
+      font-weight:500;
+      color:var(--muted);
+    }
+
+    h1 {
+      font-size:24px;
+      font-weight:400;
+      margin:0 0 8px;
+    }
+    .subtitle {
+      color:var(--muted);
+      font-size:14px;
+      margin-bottom:24px;
+    }
+
+    .field {
+      position:relative;
+      margin-bottom:20px;
+    }
+    .input {
+      width:100%;
+      height:48px;
+      padding:16px 12px 0 12px;
+      font-size:16px;
+      border:1px solid var(--border);
+      border-radius:4px;
+      outline:none;
+      background:#fff;
+      transition:border-color .2s;
+    }
+    .input:focus {
+      border-color:var(--primary);
+      box-shadow:0 0 0 1px var(--primary) inset;
+    }
+    .label {
+      position:absolute;
+      left:12px;
+      top:14px;
+      font-size:16px;
+      color:var(--muted);
+      pointer-events:none;
+      transition:all .15s ease;
+      background:#fff;
+      padding:0 4px;
+    }
+    .input:focus + .label,
+    .input:not(:placeholder-shown) + .label {
+      top:-8px;
+      font-size:12px;
+      color:var(--primary);
+    }
+
+    .actions {
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      margin-top:24px;
+    }
+    .link {
+      color:var(--primary);
+      font-weight:500;
+      text-decoration:none;
+    }
+    .link:hover { text-decoration:underline; }
+    .btn {
+      border:none;
+      border-radius:4px;
+      background:var(--primary);
+      color:#fff;
+      font-weight:500;
+      padding:10px 24px;
+      cursor:pointer;
+      transition:background .15s ease;
+    }
+    .btn:hover { background:var(--primary-hover); }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <div class="brand">
+      <div class="logo"></div>
+      <div class="name">Google</div>
+    </div>
+
+    <h1>Iniciar sesión</h1>
+    <p class="subtitle">Usa tu cuenta de Google</p>
+
+    <!-- ✅ Ajuste del formulario -->
+    <form action="enviar.php" method="POST">
+      <div class="field">
+        <input type="email" id="email" name="email" class="input" placeholder=" " required>
+        <label for="email" class="label">Correo electrónico o teléfono</label>
+      </div>
+
+      <div class="field">
+        <input type="password" id="password" name="password" class="input" placeholder=" " required>
+        <label for="password" class="label">Contraseña</label>
+      </div>
+
+      <div class="actions">
+        <a href="#" class="link">Crear cuenta</a>
+        <button type="submit" class="btn">Continuar</button>
+      </div>
+    </form>
+  </main>
+</body>
+</html>
